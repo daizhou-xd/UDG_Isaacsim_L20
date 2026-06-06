@@ -1,0 +1,7 @@
+本文件夹为第三方依赖库，需在项目环境中单独安装。
+
+内容与结构：
+- nflows/               Normalizing flow 库（Glow、RealNVP 等），GraspGlow 依赖。安装：cd nflows && pip install -e .
+- pytorch_kinematics/   PyTorch 运动学库（URDF/MJCF 解析、正逆运动学），手部 FK 与雅可比用。安装：cd pytorch_kinematics && pip install -e .
+
+安装顺序见 README/README_linker.md；若缺少 CSDF，需另行 clone 并安装（见 dexgrasp_policy_l20hand/CSDF）。

@@ -1,0 +1,10 @@
+本文件夹为抓取提案生成模型与训练/评估入口。
+
+内容与结构：
+- train.py        训练入口：按 Hydra 配置加载数据、模型、Trainer，写日志与 checkpoint。
+- trainer.py      训练循环（epoch、batch、优化器、保存）。
+- eval.py         评估入口：加载测试集与训练好的模型，生成抓取结果并保存（如 result.pt），供映射与 data_for_RL。
+- data/dataset.py 训练用 DataLoader 封装，与 datasets/ 中的数据集配合。
+- models/         model.py（模型工厂）、loss.py（损失）；backbones/（PointNet、PointNet++）；graspipdf/、graspglow/、contactnet/ 各子网络实现。
+
+运行训练：在 network 目录下执行 train.py 并指定 --config-name；评估同理用 eval.py。

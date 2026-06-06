@@ -1,0 +1,8 @@
+本文件夹为数据预处理脚本，用于生成物体点云与姿态等。
+
+内容与结构：
+- generate_object_pc.py        使用 SAPIEN 对物体多视角渲染/投影，生成物体点云。
+- generate_object_pose.py      使用 SAPIEN 仿真物体随机自由落体，生成物体姿态序列（poses.npy）。
+- generate_object_table_pc.py  生成带桌面的物体点云（场景含桌面）。
+
+运行前需配置数据路径等参数，通常需安装 SAPIEN 与 Vulkan 渲染环境。

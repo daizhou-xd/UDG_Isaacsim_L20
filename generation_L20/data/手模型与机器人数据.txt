@@ -1,0 +1,9 @@
+本文件夹存放不同手型与机器人的描述文件与网格，用于运动学计算与可视化。
+
+内容与结构：
+- l20_652/              Linker L20（652 型号）：URDF、关节名配置（config/joint_names_l20_652.yaml）、launch、meshes（STL）、package.xml 等。
+- mjcf/                  ShadowHand 的 MJCF（shadow_hand.xml）、接触点 JSON、mesh（obj）、纹理（png）。
+- rightHand_9dof/        9 自由度右手：URDF、launch、mesh（obj/STL）、config。
+- shadow_hand_description/  Shadow Hand 的 URDF 与 mesh（dae/obj），含 convert_dae2obj.py 用于格式转换。
+
+网络训练与评估时会根据配置从这些路径加载手模型和接触信息。

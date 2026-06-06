@@ -1,0 +1,11 @@
+本文件夹包含可视化脚本与“为策略准备数据”的脚本。
+
+内容与结构：
+- visualize_data.py              可视化数据集中的样本（物体、手、抓取位姿）。
+- visualize_pcs_table.py          可视化带桌面的点云。
+- visualize_result.py            可视化评估生成的抓取结果（通用）。
+- visualize_result_l20.py        可视化 L20 手的抓取结果。
+- visualize_result_l20_shadow.py 同时可视化 L20 与 Shadow 的映射结果对比。
+- data_for_RL.py                 重要：读取 eval 输出的 result.pt，将映射后的 L20 抓取整理成策略训练所需格式并保存到指定目录（如 assets_tiny_l20/datasetv4.1）。
+
+生成流程跑完评估后，可先运行可视化确认效果，再运行 data_for_RL.py 供策略训练使用。

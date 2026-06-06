@@ -1,0 +1,91 @@
+task: UniDexGrasp-L20-State-Direct-v0
+legacy_task_config: cfg/unidexgrasp_l20_minimal_legacy.yaml
+legacy_task_overrides:
+  env:
+    asset:
+      assetRoot: ../assets_tiny_l20
+    object_code_dict:
+      mujoco/Cole_Hardware_Electric_Pot_Assortment_55:
+      - 0.1
+    max_scene_variants: 1
+    allow_missing_objects: false
+    goal_cond: true
+    random_prior: false
+    reset_with_prior: true
+    reset_prior_root: true
+    reset_prior_dofs: true
+    reset_prior_position_offset:
+    - 0.0
+    - 0.0
+    - 0.0
+    resetPositionNoise: 0.0
+    resetRotationNoise: 0.0
+    resetDofPosRandomInterval: 0.0
+    random_time: false
+    use_urdf_joint_limits: true
+    enforce_hard_joint_limits: true
+    useRelativeControl: true
+    dofSpeedScale: 4.0
+    actionsMovingAverage: 0.15
+    transition_scale: 0.12
+    orientation_scale: 0.035
+    successTolerance: 0.11
+    successToleranceStart: 0.16
+    successToleranceCurriculumSteps: 1200000
+    successLiftMargin: 0.01
+    successEvalWarmupSteps: 40
+    successGraspPalmDist: 0.3
+    successGraspFingerSumDist: 2.0
+    terminateOnSuccess: true
+    early_terminate_on_drop: true
+    early_terminate_on_far: false
+    dropHeightThreshold: 0.54
+    handFarThreshold: 0.9
+    earlyTerminateWarmupSteps: 80
+    goalLiftOffsetMin: 0.04
+    goalLiftOffsetMax: 0.18
+    goalLiftCurriculumSteps: 1000000
+seed: 7
+logdir: logs/ppo_isaacsim_unidexgrasp_l20_state_trainset_prior
+env:
+  numEnvs: 32
+clip_observations: 5.0
+clip_actions: 0.25
+policy:
+  pi_hid_sizes:
+  - 512
+  - 512
+  - 256
+  - 256
+  vf_hid_sizes:
+  - 512
+  - 512
+  - 256
+  - 256
+  activation: elu
+  backbone_type: null
+  freeze_backbone: false
+  base_num_obs: 266
+learn:
+  save_interval: 25
+  print_log: true
+  max_iterations: 1200
+  cliprange: 0.2
+  ent_coef: 0.0008
+  ent_coef_final: 0.0001
+  nsteps: 72
+  noptepochs: 5
+  nminibatches: 12
+  max_grad_norm: 1.0
+  optim_stepsize: 0.00025
+  schedule: adaptive
+  desired_kl: 0.02
+  log_std_min: -2.8
+  log_std_max: 0.6
+  gamma: 0.995
+  lam: 0.97
+  init_noise_std: 0.08
+  value_loss_coef: 1.0
+  use_clipped_value_loss: true
+  sampler: random
+  asymmetric: false

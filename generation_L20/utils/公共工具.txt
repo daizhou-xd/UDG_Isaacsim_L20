@@ -1,0 +1,11 @@
+本文件夹为生成模块的公共工具函数。
+
+内容与结构：
+- global_utils.py    全局通用（路径、日志、设备等）。
+- hand_model.py      手模型相关（位姿变换、旋转表示、与 L20/Shadow 的配合）。
+- eval_utils.py      评估用（与 Kaolin 的 SDF/碰撞、结果指标等）。
+- visualize.py       可视化（点云、手、物体、抓取姿态）。
+- interrupt_handler.py  训练中断处理（如 Ctrl+C 时保存 checkpoint）。
+- __init__.py        包初始化。
+
+其他模块通过 from utils.xxx import 使用。

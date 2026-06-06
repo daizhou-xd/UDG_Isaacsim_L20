@@ -1,0 +1,10 @@
+env:
+  episodeLength: 400
+  object_code_dict:
+    core/jar-7f355d9510fbe2b02af07f81a2ca6736:
+    - 0.08
+    core/bottle-1a7ba1f4c892e2da30711cdbdbc73924:
+    - 0.06
+  asset:
+    assetRoot: ../assets_tiny_l20
+    assetFileName: urdf/l20_652/urdf/l20_652.urdf

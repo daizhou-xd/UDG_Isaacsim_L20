@@ -1,0 +1,11 @@
+本文件夹为抓取提案生成网络模型定义与损失。
+
+内容与结构：
+- model.py        模型工厂：根据配置返回 GraspIPDF、GraspGlow 或 ContactNet。
+- loss.py         各模型损失（IPDF、Glow、contact map 等）。
+- backbones/      pointnet_encoder.py、pointnetpp_encoder.py 点云编码器。
+- graspipdf/      ipdf_network.py 隐式 PDF 抓取姿态分布。
+- graspglow/      glow_network.py 基于 Glow 的抓取分布。
+- contactnet/     contact_network.py 接触图/接触点预测。
+
+由 network/train.py、eval.py 通过 configs/model/*.yaml 选择并加载。

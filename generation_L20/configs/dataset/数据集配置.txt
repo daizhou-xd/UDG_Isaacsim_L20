@@ -1,0 +1,6 @@
+本文件夹存放各生成模型对应的数据集配置（Hydra 用）。
+
+内容与结构：
+- 各 yaml 指定数据路径、splits、类别、batch 等，如 ipdf_data.yaml、glow_data.yaml、eval_data.yaml、cm_net_data.yaml、eval_data_outside.yaml 等。
+
+主配置（如 ipdf_config.yaml）通过 default 列表或 config 组引用此处配置。

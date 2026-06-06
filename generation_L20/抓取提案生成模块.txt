@@ -1,0 +1,18 @@
+本文件夹实现“多样抓取提案生成”，并把 ShadowHand 的抓取结果映射到 Linker L20 手，供后续策略训练使用。
+
+内容与结构：
+- README.md / README_linker.md  通用说明与 L20 适配说明（数据、训练、评估、映射、data_for_RL）。
+- requirements.txt              Python 依赖（PyTorch、Hydra、PyTorch3D、torch_geometric、nflows 等）。
+- stl2obj.py / urdf2xml.py      工具：STL 转 OBJ、URDF 转 XML/打印结构。
+- configs/                      训练与评估的 Hydra 配置（yaml）。
+- data/                         不同手型的 URDF/MJCF、网格、launch（l20_652、mjcf、rightHand_9dof、shadow_hand_description）。
+- datasets/                     数据集与手构建器（dex_dataset、object_dataset、shadow_hand_builder、l20_hand_builder）。
+- network/                      生成模型与训练/评估入口（train、eval、trainer、data、models）。
+- utils/                        公共工具（global_utils、hand_model、eval_utils、visualize、interrupt_handler）。
+- scripts/                      数据预处理（generate_object_pc、generate_object_pose、generate_object_table_pc）。
+- tests/                        可视化与为策略准备数据（visualize_*、data_for_RL）。
+- eval/                         单次评估输出示例（config、log、result.pt）。
+- runs/                         训练 checkpoint 按实验分子目录（exp_cm、exp_glow、exp_ipdf）。
+- data/DFCData/                 Mujoco-only DFC 数据根目录；大数据集按需下载，不再保留 mini_generation。
+- thirdparty/                   第三方库 nflows、pytorch_kinematics（需 pip install -e .）。
+- readme_image/                 README 用图片。

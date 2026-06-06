@@ -1,0 +1,9 @@
+本文件夹提供数据集类与手部运动学/网格构建器，供 network 训练与评估时加载抓取样本。
+
+内容与结构：
+- dex_dataset.py         核心数据集：加载 DFC 抓取标注、物体 mesh、手型，构建训练/测试样本（平面参数、姿态等）。
+- object_dataset.py       物体相关：按类别、splits 加载物体列表与路径。
+- shadow_hand_builder.py  ShadowHand 运动学与 mesh 构建（PyTorch Kinematics），用于生成阶段的手部 FK 与接触。
+- l20_hand_builder.py     L20 手运动学与 mesh 构建（URDF + 各 link 的 mesh），用于 L20 抓取姿态与可视化。
+
+__pycache__ 为 Python 编译缓存，可忽略。

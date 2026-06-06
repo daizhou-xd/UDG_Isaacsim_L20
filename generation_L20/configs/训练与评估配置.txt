@@ -1,0 +1,8 @@
+本文件夹存放抓取提案生成阶段的训练与评估配置，由 Hydra 加载。
+
+内容与结构：
+- 顶层 yaml：cm_net_config.yaml（ContactNet）、glow_config.yaml / glow_joint_config.yaml（GraspGlow）、ipdf_config.yaml（GraspIPDF）、eval_config.yaml / eval_config_outside.yaml（评估）。
+- dataset/  各模型对应的数据集配置，如 ipdf_data.yaml、glow_data.yaml、eval_data.yaml、cm_net_data.yaml 等。
+- model/    各模型结构配置，如 ipdf.yaml、glow.yaml、glow_joint.yaml、cm_net.yaml。
+
+训练/评估时通过 --config-name 指定对应 yaml。

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+conda/
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large datasets
+generation_L20/data/DFCData/
+
+# Training / generated outputs
+dexgrasp/logs/
+generation_L20/runs/
+generation_L20/eval/
+wandb/
+tensorboard/
+outputs/
+checkpoints/
+
+# Model weights and binary training artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npy
+*.npz
+
+# Keep tiny demo dataset only if needed
+!assets_tiny_l20/**/*.npy
+!assets_tiny_l20/**/*.npz
